@@ -1,0 +1,6 @@
+! ================ Obtener IP por DHCP ================
+# PC1 = VLAN10, PC2 = VLAN20, PC3 = VLAN30
+dhclient -v eth0
+ip a show eth0
+ip route
+

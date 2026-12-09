@@ -1,0 +1,15 @@
+! ================ IP y servicio (Linux, como root) ================
+ip addr flush dev eth0
+ip addr add 172.13.25.15/27 dev eth0
+ip link set eth0 up
+ip route add default via 172.13.25.1
+echo "nameserver 172.13.25.10" > /etc/resolv.conf
+# Para instalar paquetes (apt) usa antes: echo 'nameserver 8.8.8.8' > /etc/resolv.conf
+apt update && apt install -y chrony rsyslog tftpd-hpa snmpd
+echo 'allow 172.13.0.0/16' >> /etc/chrony/chrony.conf
+echo 'local stratum 8' >> /etc/chrony/chrony.conf
+sed -i 's/^#module(load="imudp")/module(load="imudp")/; s/^#input(type="imudp" port="514")/input(type="imudp" port="514")/' /etc/rsyslog.conf
+sed -i 's/^TFTP_OPTIONS=.*/TFTP_OPTIONS="--secure --create"/' /etc/default/tftpd-hpa
+chmod 777 /srv/tftp
+systemctl restart chrony rsyslog tftpd-hpa snmpd
+

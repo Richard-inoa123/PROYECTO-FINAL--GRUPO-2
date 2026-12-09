@@ -1,0 +1,21 @@
+! ================ IP y servicio (Linux, como root) ================
+ip addr flush dev eth0
+ip addr add 172.13.25.10/27 dev eth0
+ip link set eth0 up
+ip route add default via 172.13.25.1
+echo "nameserver 172.13.25.10" > /etc/resolv.conf
+# Para instalar paquetes (apt) usa antes: echo 'nameserver 8.8.8.8' > /etc/resolv.conf
+apt update && apt install -y dnsmasq
+cat > /etc/dnsmasq.d/ensa.conf <<'EOF'
+domain=empresa.com.do
+local=/empresa.com.do/
+host-record=www.empresa.com.do,172.13.25.12
+host-record=mail.empresa.com.do,172.13.25.13
+host-record=dns.empresa.com.do,172.13.25.10
+host-record=dhcp.empresa.com.do,172.13.25.11
+host-record=ntp.empresa.com.do,172.13.25.15
+mx-host=empresa.com.do,mail.empresa.com.do,10
+server=8.8.8.8
+EOF
+systemctl restart dnsmasq
+

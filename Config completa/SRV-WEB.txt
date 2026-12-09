@@ -1,0 +1,11 @@
+! ================ IP y servicio (Linux, como root) ================
+ip addr flush dev eth0
+ip addr add 172.13.25.12/27 dev eth0
+ip link set eth0 up
+ip route add default via 172.13.25.1
+echo "nameserver 172.13.25.10" > /etc/resolv.conf
+# Para instalar paquetes (apt) usa antes: echo 'nameserver 8.8.8.8' > /etc/resolv.conf
+apt update && apt install -y apache2
+echo '<h1>Empresa ENSA - Sitio web</h1>' > /var/www/html/index.html
+systemctl restart apache2
+

@@ -1,0 +1,28 @@
+! ================ IP y servicio (Linux, como root) ================
+ip addr flush dev eth0
+ip addr add 172.13.25.11/27 dev eth0
+ip link set eth0 up
+ip route add default via 172.13.25.1
+echo "nameserver 172.13.25.10" > /etc/resolv.conf
+# Para instalar paquetes (apt) usa antes: echo 'nameserver 8.8.8.8' > /etc/resolv.conf
+apt update && apt install -y dnsmasq
+cat > /etc/dnsmasq.d/dhcp.conf <<'EOF'
+port=0
+dhcp-authoritative
+dhcp-range=set:v10,172.13.0.11,172.13.7.254,255.255.248.0,1d
+dhcp-range=set:v15,172.13.8.11,172.13.15.254,255.255.248.0,1d
+dhcp-range=set:v20,172.13.16.11,172.13.19.254,255.255.252.0,1d
+dhcp-range=set:v30,172.13.20.11,172.13.21.254,255.255.254.0,1d
+dhcp-range=set:v40,172.13.22.11,172.13.23.254,255.255.254.0,1d
+dhcp-range=set:v50,172.13.24.11,172.13.24.254,255.255.255.0,1d
+dhcp-option=tag:v10,option:router,172.13.0.1
+dhcp-option=tag:v15,option:router,172.13.8.1
+dhcp-option=tag:v20,option:router,172.13.16.1
+dhcp-option=tag:v30,option:router,172.13.20.1
+dhcp-option=tag:v40,option:router,172.13.22.1
+dhcp-option=tag:v50,option:router,172.13.24.1
+dhcp-option=option:dns-server,172.13.25.10
+dhcp-option=option:domain-name,empresa.com.do
+EOF
+systemctl restart dnsmasq
+

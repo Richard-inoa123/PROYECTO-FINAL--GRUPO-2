@@ -1,0 +1,60 @@
+! ================ FASE 0 - Configuración base (pega este bloque) ================
+enable
+configure terminal
+hostname R-ISP
+no ip domain-lookup
+ip domain-name empresa.com.do
+service password-encryption
+enable secret Ens@2026Cisco
+username admin privilege 15 secret Adm1n@2026
+security passwords min-length 10
+login block-for 120 attempts 3 within 60
+banner motd # ACCESO RESTRINGIDO. Solo personal autorizado. Toda actividad es registrada. #
+line console 0
+ logging synchronous
+ exec-timeout 5 0
+ login local
+ exit
+line vty 0 15
+ transport input ssh
+ exec-timeout 5 0
+ login local
+ exit
+no ip http server
+no ip http secure-server
+end
+copy running-config startup-config
+
+! ================ FASE 0 - Llaves SSH (pega esto SOLO y espera a que termine) ================
+configure terminal
+crypto key generate rsa modulus 2048
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+end
+copy running-config startup-config
+
+! ================ FASE 3 - Internet simulado ================
+configure terminal
+interface Loopback0
+ description INTERNET SIMULADO
+ ip address 8.8.8.8 255.255.255.255
+interface e0/0
+ description a Cloud INTERNET (sin uso en el laboratorio)
+ no shutdown
+interface e0/1
+ description a R-HQ e0/0
+ ip address 137.0.0.1 255.255.255.248
+ no shutdown
+interface e0/2
+ description a R-STI e0/0
+ ip address 137.0.0.9 255.255.255.252
+ no shutdown
+interface e0/3
+ description a R-ROM e0/0
+ ip address 137.0.0.13 255.255.255.252
+ no shutdown
+ exit
+end
+copy running-config startup-config
+

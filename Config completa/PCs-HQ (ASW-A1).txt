@@ -1,0 +1,8 @@
+! ================ Obtener IP por DHCP ================
+# PC1 (e0/2) = VLAN10, PC2 (e0/3) = VLAN20, PC3 (e1/0) = VLAN30
+# Linux:
+dhclient -v eth0
+ip a show eth0
+ip route
+# VPCS:  ip dhcp
+

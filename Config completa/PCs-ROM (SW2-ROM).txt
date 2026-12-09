@@ -1,0 +1,6 @@
+! ================ Obtener IP por DHCP ================
+# Los 3 PC están en SW2-ROM: e0/2 = VLAN10, e0/3 = VLAN20, e1/0 = VLAN30
+dhclient -v eth0
+ip a show eth0
+ip route
+

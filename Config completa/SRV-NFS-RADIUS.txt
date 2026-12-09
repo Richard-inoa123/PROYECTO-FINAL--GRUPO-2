@@ -1,0 +1,22 @@
+! ================ IP y servicio (Linux, como root) ================
+ip addr flush dev eth0
+ip addr add 172.13.25.14/27 dev eth0
+ip link set eth0 up
+ip route add default via 172.13.25.1
+echo "nameserver 172.13.25.10" > /etc/resolv.conf
+# Para instalar paquetes (apt) usa antes: echo 'nameserver 8.8.8.8' > /etc/resolv.conf
+apt update && apt install -y freeradius nfs-kernel-server
+cat >> /etc/freeradius/3.0/clients.conf <<'EOF'
+client red-interna {
+    ipaddr = 172.13.0.0/16
+    secret = Rad1us@2026
+}
+EOF
+# Un usuario por integrante (agrega líneas al inicio del archivo users):
+#   beryelin  Cleartext-Password := "Clave@2026"
+nano /etc/freeradius/3.0/users
+mkdir -p /srv/nfs/compartida && chmod 777 /srv/nfs/compartida
+echo '/srv/nfs/compartida 172.13.0.0/16(rw,sync,no_subtree_check)' >> /etc/exports
+exportfs -ra
+systemctl restart freeradius nfs-kernel-server
+
