@@ -5,7 +5,6 @@ Equipo de Ingeniería de Redes — Empresa 2 (Grupo Miércoles-2)
 Instituto Tecnológico de las Américas (ITLA), Centro de Excelencia de Redes y Seguridad
 TI-203 Redes Empresariales (ENSA v7.02) — Proyecto Final
 Link camva:  https://canva.link/xwf9v6ndu5ge6s2 
-Link github: 
 Docente: Onel Luis Pelegrino
 Diciembre de 2026
 Resumen
